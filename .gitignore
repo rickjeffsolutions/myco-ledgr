@@ -1,0 +1,108 @@
+# MycoLedgr Pro — .gitignore
+# maintained by whoever is awake at 2am (usually me)
+# last big cleanup: after the october incident. you know which one.
+
+# --- env / secrets ---
+.env
+.env.*
+!.env.example
+*.local
+config/secrets.yml
+config/credentials.json
+# TODO: ask Priya to move her db config out of app.yml already, JIRA-441
+
+# --- sensor dump CSVs ---
+# these come off the CO2/humidity loggers every 6hrs, do NOT commit them
+# they're huge and useless outside the farm dashboard anyway
+data/sensor_dumps/
+sensor_logs/
+*.sensor.csv
+raw_telemetry/
+exports/humidity_*.csv
+exports/co2_*.csv
+exports/temp_*.csv
+# sometimes the export script names them like this, idk why
+dump_*.csv
+sensor_*_raw.csv
+
+# --- THE TRICHODERMA THING ---
+# Kenji committed a 4GB image dataset in October. we are still recovering.
+# never again. seriously. NEVER.
+datasets/
+*.tiff
+*.tif
+tricho_images/
+contamination_samples/
+img_dataset/
+*.zip
+# on the off chance someone tries this again
+**/*.raw_img
+large_assets/
+
+# git lfs pointer leftovers
+*.lfsconfig
+
+# --- python ---
+__pycache__/
+*.py[cod]
+*.pyo
+.Python
+venv/
+.venv/
+env/
+*.egg-info/
+dist/
+build/
+*.egg
+.mypy_cache/
+.pytest_cache/
+htmlcov/
+.coverage
+coverage.xml
+# 不要问我为什么这个在这里，就是要在这里
+*.pdb
+
+# --- node (spawn batch UI) ---
+node_modules/
+.npm
+.yarn/
+dist/
+.next/
+.nuxt/
+*.min.js.map
+
+# --- OS stuff ---
+.DS_Store
+Thumbs.db
+desktop.ini
+*.swp
+*.swo
+*~
+.idea/
+.vscode/
+# ok vscode settings CAN be committed but only if you clean them first — CR-2291
+!.vscode/extensions.json
+
+# --- logs ---
+logs/
+*.log
+npm-debug.log*
+yarn-error.log*
+
+# --- database / migrations temp ---
+*.sqlite
+*.sqlite3
+*.db-journal
+# нет, не коммитьте дамп базы напрямую
+pg_dump_*.sql
+backup_*.sql
+
+# --- misc ---
+*.tmp
+*.temp
+.cache/
+tmp/
+scratch/
+# henrik left a folder called "test2" in root again, ignoring it
+test2/
+OLD_*/
